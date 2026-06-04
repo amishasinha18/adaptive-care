@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare — Adaptive Healthcare Chatbot</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       SIDEBAR
+  ════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="bot-avatar large">
+        <span>🏥</span>
+      </div>
+      <h1 class="bot-name">MediCare</h1>
+      <p class="bot-tagline">Adaptive Healthcare Chatbot</p>
+    </div>
+
+    <div class="sidebar-info">
+      <div class="info-card">
+        <span class="info-icon">🎭</span>
+        <div>
+          <strong>Emotion Detection</strong>
+          <p>Understands how you feel</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <span class="info-icon">🩺</span>
+        <div>
+          <strong>Symptom Analysis</strong>
+          <p>Ask about health concerns</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <span class="info-icon">💡</span>
+        <div>
+          <strong>Health Tips</strong>
+          <p>Personalized wellness advice</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Emotion indicator -->
+    <div class="emotion-box">
+      <p class="emotion-label">Current Mood Detected</p>
+      <div class="emotion-display" id="emotionDisplay">
+        <span class="emotion-emoji" id="emotionEmoji">😊</span>
+        <span class="emotion-text" id="emotionText">Neutral</span>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <p>⚠️ Not a substitute for professional medical advice.</p>
+      <button class="clear-btn" id="clearBtn">🗑️ Clear Chat</button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════
+       MAIN CHAT AREA
+  ════════════════════════════════════════ -->
+  <main class="chat-main">
+
+    <!-- Top bar -->
+    <div class="chat-topbar">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <div class="topbar-bot-info">
+        <div class="status-dot"></div>
+        <span>MediCare is online</span>
+      </div>
+      <div class="topbar-badge">Powered by Gemini AI</div>
+    </div>
+
+    <!-- Messages -->
+    <div class="chat-messages" id="chatMessages">
+
+      <!-- Welcome message -->
+      <div class="message bot-message" id="welcomeMsg">
+        <div class="message-avatar">🏥</div>
+        <div class="message-content">
+          <div class="message-bubble">
+            <p>Hello! 👋 I'm <strong>MediCare</strong>, your Adaptive Healthcare Chatbot.</p>
+            <p>I can help you with:</p>
+            <ul>
+              <li>🎭 Understanding your emotions</li>
+              <li>🩺 Discussing health symptoms</li>
+              <li>💡 Providing wellness tips</li>
+              <li>🧘 Mental health support</li>
+            </ul>
+            <p>How are you feeling today?</p>
+          </div>
+          <span class="message-time">Just now</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Quick suggestion chips -->
+    <div class="quick-suggestions" id="quickSuggestions">
+      <button class="chip" onclick="sendQuick(this)">😰 I'm feeling anxious</button>
+      <button class="chip" onclick="sendQuick(this)">🤒 I have a headache</button>
+      <button class="chip" onclick="sendQuick(this)">😔 I feel sad today</button>
+      <button class="chip" onclick="sendQuick(this)">💪 Tips to stay healthy</button>
+    </div>
+
+    <!-- Input area -->
+    <div class="chat-input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="userInput"
+          placeholder="Describe how you're feeling or your symptoms..."
+          rows="1"
+          maxlength="500"
+        ></textarea>
+        <div class="input-actions">
+          <span class="char-count" id="charCount">0/500</span>
+          <button class="send-btn" id="sendBtn" title="Send message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</p>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════
+       DISCLAIMER MODAL
+  ════════════════════════════════════════ -->
+  <div class="modal-overlay" id="disclaimerModal">
+    <div class="modal">
+      <div class="modal-icon">⚠️</div>
+      <h2>Important Disclaimer</h2>
+      <p>MediCare is an <strong>AI-powered chatbot</strong> for informational purposes only. It does <strong>not</strong> provide medical diagnoses or replace professional healthcare.</p>
+      <p>For emergencies, call <strong>112</strong> (India) immediately.</p>
+      <button class="btn-agree" id="agreeBtn">I Understand — Continue</button>
+    </div>
+  </div>
+
+  <script src="/static/js/chat.js"></script>
+</body>
+</html>
