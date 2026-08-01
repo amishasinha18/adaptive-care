@@ -88,8 +88,8 @@ This is a portfolio/learning project, not a certified medical device. A few thin
 
 ### Step 2 — Clone the Project
 ```bash
-git clone https://github.com/amishasinha18/adaptive-healthcare-chatbot.git
-cd adaptive-healthcare-chatbot
+git clone https://github.com/amishasinha18/adaptive-care.git
+cd adaptive-care
 ```
 
 ### Step 3 — Create a Virtual Environment
@@ -201,7 +201,7 @@ vercel --prod          # redeploy to production with the env vars applied
 ## 🗂️ Project Structure
 
 ```
-adaptive-healthcare-chatbot/
+adaptive-care/
 ├── app.py                  # Flask backend: chat, emergency detection, document analysis, interaction checker
 ├── requirements.txt        # Runtime dependencies
 ├── requirements-dev.txt    # + pytest, for running the test suite
