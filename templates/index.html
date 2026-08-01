@@ -6,8 +6,30 @@
   <title>MediCare — Adaptive Healthcare Chatbot</title>
   <link rel="stylesheet" href="/static/css/style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      if (localStorage.getItem("medicare_theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
 </head>
 <body>
+
+  <!-- ═══════════════════════════════════════
+       EMERGENCY SOS BANNER
+  ════════════════════════════════════════ -->
+  <div class="emergency-banner" id="emergencyBanner" role="alert" aria-live="assertive" style="display:none;">
+    <div class="emergency-banner-content">
+      <span class="emergency-banner-icon">🚨</span>
+      <div class="emergency-banner-text">
+        <strong>Emergency Detected — Please Act Now</strong>
+        <p id="emergencySteps"></p>
+        <div class="emergency-helplines" id="emergencyHelplines"></div>
+      </div>
+      <button class="emergency-banner-close" id="emergencyBannerClose" aria-label="Dismiss emergency alert">✕</button>
+    </div>
+  </div>
 
   <!-- ═══════════════════════════════════════
        SIDEBAR
@@ -45,6 +67,8 @@
       </div>
     </div>
 
+    <button class="med-manager-btn" id="openMedManagerBtn">💊 Manage Medications</button>
+
     <!-- Emotion indicator -->
     <div class="emotion-box">
       <p class="emotion-label">Current Mood Detected</p>
@@ -54,9 +78,21 @@
       </div>
     </div>
 
+    <!-- Symptom severity trend (hidden until a severity reading arrives) -->
+    <div class="severity-box" id="severityBox" style="display:none;">
+      <p class="emotion-label">Symptom Severity Trend</p>
+      <div class="severity-track" id="severityTrack"></div>
+    </div>
+
     <div class="sidebar-footer">
+      <div class="footer-actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle light/dark theme">🌙</button>
+      </div>
       <p>⚠️ Not a substitute for professional medical advice.</p>
-      <button class="clear-btn" id="clearBtn">🗑️ Clear Chat</button>
+      <div class="footer-btn-row">
+        <button class="clear-btn" id="clearBtn" aria-label="Clear chat history">🗑️ Clear Chat</button>
+        <button class="clear-btn" id="exportBtn" aria-label="Export chat as text file">⬇️ Export</button>
+      </div>
     </div>
   </aside>
 
@@ -67,36 +103,49 @@
 
     <!-- Top bar -->
     <div class="chat-topbar">
-      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
       <div class="topbar-bot-info">
         <div class="status-dot"></div>
-        <span>MediCare is online</span>
+        <span class="topbar-status-text">MediCare is online</span>
       </div>
-      <div class="topbar-badge">Powered by Gemini AI</div>
+    </div>
+
+    <!-- Daily Health Tip Banner -->
+    <div class="daily-tip-banner" id="dailyTipBanner" style="display:none;">
+      <span class="daily-tip-icon">💡</span>
+      <p class="daily-tip-text" id="dailyTipText"></p>
+      <div class="daily-tip-actions">
+        <button class="icon-btn" id="nextTipBtn" type="button" title="Next tip" aria-label="Show next tip">↻</button>
+        <button class="icon-btn" id="dismissTipBtn" type="button" title="Dismiss for today" aria-label="Dismiss tip banner">✕</button>
+      </div>
     </div>
 
     <!-- Messages -->
-    <div class="chat-messages" id="chatMessages">
+    <div class="chat-messages-wrapper">
+      <div class="chat-messages" id="chatMessages">
 
-      <!-- Welcome message -->
-      <div class="message bot-message" id="welcomeMsg">
-        <div class="message-avatar">🏥</div>
-        <div class="message-content">
-          <div class="message-bubble">
-            <p>Hello! 👋 I'm <strong>MediCare</strong>, your Adaptive Healthcare Chatbot.</p>
-            <p>I can help you with:</p>
-            <ul>
-              <li>🎭 Understanding your emotions</li>
-              <li>🩺 Discussing health symptoms</li>
-              <li>💡 Providing wellness tips</li>
-              <li>🧘 Mental health support</li>
-            </ul>
-            <p>How are you feeling today?</p>
+        <!-- Welcome message -->
+        <div class="message bot-message" id="welcomeMsg">
+          <div class="message-avatar">🏥</div>
+          <div class="message-content">
+            <div class="message-bubble">
+              <p>Hello! 👋 I'm <strong>MediCare</strong>, your Adaptive Healthcare Chatbot.</p>
+              <p>I can help you with:</p>
+              <ul>
+                <li>🎭 Understanding your emotions</li>
+                <li>🩺 Discussing health symptoms</li>
+                <li>💡 Providing wellness tips</li>
+                <li>🧘 Mental health support</li>
+              </ul>
+              <p>How are you feeling today?</p>
+            </div>
+            <span class="message-time">Just now</span>
           </div>
-          <span class="message-time">Just now</span>
         </div>
+
       </div>
 
+      <button class="scroll-bottom-btn" id="scrollBottomBtn" aria-label="Scroll to latest message" style="display:none;">⬇</button>
     </div>
 
     <!-- Quick suggestion chips -->
@@ -109,7 +158,16 @@
 
     <!-- Input area -->
     <div class="chat-input-area">
+      <!-- Attached file preview -->
+      <div class="file-preview" id="filePreview" style="display:none;">
+        <span id="filePreviewName"></span>
+        <span class="file-preview-disclaimer">AI analysis only — not a medical diagnosis</span>
+        <button id="removeFileBtn" aria-label="Remove attached file">✕</button>
+      </div>
+
       <div class="input-wrapper">
+        <input type="file" id="documentInput" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" style="display:none;" />
+        <button class="icon-btn attach-btn" id="attachBtn" type="button" title="Upload prescription, lab report, or bill (JPG, PNG, PDF)" aria-label="Upload prescription or lab report">📎</button>
         <textarea
           id="userInput"
           placeholder="Describe how you're feeling or your symptoms..."
@@ -118,7 +176,7 @@
         ></textarea>
         <div class="input-actions">
           <span class="char-count" id="charCount">0/500</span>
-          <button class="send-btn" id="sendBtn" title="Send message">
+          <button class="send-btn" id="sendBtn" title="Send message" aria-label="Send message">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <line x1="22" y1="2" x2="11" y2="13"></line>
               <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
@@ -126,7 +184,7 @@
           </button>
         </div>
       </div>
-      <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</p>
+      <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line · 📎 attach a prescription or lab report</p>
     </div>
 
   </main>
@@ -143,6 +201,62 @@
       <button class="btn-agree" id="agreeBtn">I Understand — Continue</button>
     </div>
   </div>
+
+  <!-- ═══════════════════════════════════════
+       MEDICATION MANAGER MODAL
+  ════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="medicationModal">
+    <div class="modal modal-large">
+      <button class="modal-close-btn" id="closeMedModalBtn" aria-label="Close medication manager">✕</button>
+      <h2>💊 Medication Manager</h2>
+      <p class="modal-subtitle">Track your medications and get reminders while this tab is open.</p>
+
+      <form id="medicationForm" class="medication-form">
+        <input type="text" id="medName" placeholder="Medication name (e.g. Paracetamol)" maxlength="80" required />
+        <input type="text" id="medDosage" placeholder="Dosage (e.g. 1 pill, 500mg)" maxlength="40" required />
+
+        <div class="med-time-picker">
+          <select id="medTimePreset" aria-label="Reminder time">
+            <option value="08:00">🌅 Morning (8:00 AM)</option>
+            <option value="13:00">🌞 Afternoon (1:00 PM)</option>
+            <option value="18:00">🌆 Evening (6:00 PM)</option>
+            <option value="22:00">🌙 Night (10:00 PM)</option>
+            <option value="custom">⏱️ Custom time…</option>
+          </select>
+          <input type="time" id="medTimeCustom" style="display:none;" aria-label="Custom reminder time" />
+          <button type="button" class="chip" id="addMedTimeBtn">+ Add Time</button>
+        </div>
+        <div class="med-time-chips" id="medTimeChips"></div>
+
+        <button type="submit" class="btn-agree med-submit-btn" id="medSubmitBtn">Save Medication</button>
+      </form>
+
+      <div class="medication-list" id="medicationList"></div>
+
+      <button class="clear-btn med-clear-all-btn" id="clearAllMedsBtn">🗑️ Clear All Medications</button>
+
+      <!-- Interaction Checker -->
+      <div class="interaction-checker">
+        <h3>🔍 Check Drug Interactions</h3>
+        <p class="modal-subtitle">Select medications to check, or add extra drug names below.</p>
+
+        <div class="interaction-med-select" id="interactionMedSelect"></div>
+
+        <div class="interaction-extra-row">
+          <input type="text" id="interactionExtraDrug" placeholder="Add another drug name (optional)" maxlength="80" />
+          <button type="button" class="chip" id="addInteractionDrugBtn">+ Add</button>
+        </div>
+        <div class="interaction-extra-chips" id="interactionExtraChips"></div>
+
+        <button type="button" class="btn-agree interaction-check-btn" id="checkInteractionsBtn">🔍 Check Interactions</button>
+
+        <div class="interaction-results" id="interactionResults" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script src="/static/js/chat.js"></script>
 </body>
