@@ -141,13 +141,34 @@ The test suite mocks all Groq API calls (no network access or API key needed to 
 
 ---
 
-## 🌐 Deploy on Render (Free)
+## 🌐 Deploy on Vercel
 
-1. Push the project to GitHub (already done if you're reading this from the repo)
-2. Go to https://render.com → New Web Service
-3. Connect your GitHub repo — `render.yaml` in this repo configures the build/start commands automatically
-4. Set the environment variable `GROQ_API_KEY` to your key (the dashboard will prompt for it since it's marked `sync: false`)
-5. Deploy — you'll get a live URL
+The [live demo](https://adaptive-healthcare-chatbot.vercel.app/) runs on Vercel. `vercel.json` in this repo configures the deployment — Vercel's Python runtime (`@vercel/python`) runs `app.py`'s Flask `app` object directly as a serverless function.
+
+### Option A — via the Vercel Dashboard
+1. Push your changes to GitHub (already done if you're reading this from the repo)
+2. Go to https://vercel.com → **Add New… → Project**
+3. Import your GitHub repo — Vercel will detect `vercel.json` automatically
+4. Under **Environment Variables**, add:
+   - `GROQ_API_KEY` — your Groq API key (required)
+   - `SECRET_KEY` — any random string (used to sign session cookies)
+   - Optionally `GROQ_MODEL` / `GROQ_VISION_MODEL` if you want to override the defaults
+5. Click **Deploy** — you'll get a live URL like `your-project.vercel.app`
+
+### Option B — via the Vercel CLI
+```bash
+npm install -g vercel
+vercel login
+vercel                 # first deploy — follow the prompts
+vercel env add GROQ_API_KEY
+vercel env add SECRET_KEY
+vercel --prod          # redeploy to production with the env vars applied
+```
+
+### ⚠️ Things to know about running this app on Vercel specifically
+- **Rate limiting is best-effort, not guaranteed.** `Flask-Limiter` here uses in-memory storage, which works reliably on a single long-running process (like Render or a local server) but not across Vercel's stateless, auto-scaling serverless functions — each instance keeps its own counter. Fine for a demo; if you need real rate limiting in a serverless deployment, back the limiter with Redis or Vercel KV instead.
+- **Chat history still works fine** — it's stored in a signed cookie (Flask's default session backend), not server memory, so it's naturally compatible with serverless.
+- **Function timeouts**: Vercel's Hobby plan caps function execution at 10 seconds by default (configurable up to 60s via `maxDuration` in `vercel.json`). Groq's text responses are fast, but document/vision analysis on a large file could occasionally run long — bump `maxDuration` if you see timeouts on `/analyze-document`.
 
 ---
 
@@ -160,7 +181,7 @@ The test suite mocks all Groq API calls (no network access or API key needed to 
 | `GROQ_VISION_MODEL` | No | `qwen/qwen3.6-27b` | Vision model used to analyze uploaded prescription/report images. |
 | `SECRET_KEY` | No | a hardcoded dev default | Flask session signing key — set a real random value in production. |
 | `FLASK_DEBUG` | No | `true` | Set to `false` in production. |
-| `PORT` | No | `5000` | Port the dev server binds to (Render sets this automatically). |
+| `PORT` | No | `5000` | Port the local dev server binds to (`python app.py`). Not used on Vercel — it manages ports itself. |
 
 ---
 
@@ -186,7 +207,7 @@ adaptive-healthcare-chatbot/
 ├── requirements-dev.txt    # + pytest, for running the test suite
 ├── .env.example            # Environment variable template
 ├── .gitignore
-├── render.yaml             # Render deployment config
+├── vercel.json             # Vercel deployment config
 ├── tests/
 │   └── test_app.py         # Unit tests (mocked Groq calls, no API key needed)
 ├── templates/
@@ -209,7 +230,7 @@ adaptive-healthcare-chatbot/
 | PDF Parsing | pypdf |
 | Frontend | HTML5 + CSS3 (glassmorphism) + Vanilla JS — no frontend framework or build step |
 | Testing | pytest |
-| Deployment | Render.com (free tier) via gunicorn |
+| Deployment | Vercel (serverless, via `@vercel/python`) |
 
 ---
 
