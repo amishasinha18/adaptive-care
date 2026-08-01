@@ -1,11 +1,19 @@
+<div align="center">
+
 # 🏥 Adaptive Healthcare Chatbot
 
-> An AI-powered healthcare companion with emotion detection, medication management, drug interaction checking, and prescription/lab report analysis — built with Python/Flask and Groq.
+### Your AI-powered companion for symptoms, medications, and everyday wellness — built on Groq.
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue)
-![Flask](https://img.shields.io/badge/Flask-3.0-green)
-![Groq](https://img.shields.io/badge/Groq-AI-orange)
+*MediCare listens, understands, and responds — detecting how you feel, answering medication questions directly,*
+*catching dangerous drug interactions, and reading your prescriptions — all wrapped in a modern, glassmorphic UI.*
+
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3.0-000000?logo=flask&logoColor=white)
+![Groq](https://img.shields.io/badge/Groq-AI-F55036?logo=lightning&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-44%20passing-2ea44f)
 ![License](https://img.shields.io/badge/License-MIT-purple)
+
+</div>
 
 ---
 
@@ -36,6 +44,24 @@
 - ⬇️ **Export Chat** — download the conversation as a text file
 - 📋 **Copy-to-clipboard** on any bot reply, ⬆️ **scroll-to-bottom** button on long conversations, toast notifications for quick actions
 - 📱 Fully responsive — works cleanly on mobile and desktop
+
+---
+
+## 📸 Screenshots / Visual Preview
+
+> _Screenshots coming soon — drop your own into `docs/screenshots/` and update the paths below. Suggested shots: the main chat view in dark & light theme, the Medication Manager modal, and the Drug Interaction Checker results._
+
+<div align="center">
+
+| Chat — Dark Theme | Chat — Light Theme |
+|:---:|:---:|
+| ![Dark theme screenshot placeholder](docs/screenshots/chat-dark.png) | ![Light theme screenshot placeholder](docs/screenshots/chat-light.png) |
+
+| Medication Manager | Drug Interaction Checker |
+|:---:|:---:|
+| ![Medication Manager screenshot placeholder](docs/screenshots/medication-manager.png) | ![Interaction Checker screenshot placeholder](docs/screenshots/interaction-checker.png) |
+
+</div>
 
 ---
 
@@ -183,12 +209,27 @@ adaptive-healthcare-chatbot/
 
 ---
 
-## 👩‍💻 Author
-
-**Amisha Sinha** — B.Tech CSE (Cloud Computing), LPU
-
----
-
 ## ⚠️ Disclaimer
 
 This chatbot is for **informational purposes only** and does not replace professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider or pharmacist for medical concerns, before starting or stopping any medication, or before combining medications. In a medical emergency, call your local emergency number immediately (112 in India).
+
+---
+
+<div align="center">
+
+### 👩‍💻 Author
+
+**Amisha Sinha**
+B.Tech CSE (Cloud Computing), Lovely Professional University
+
+[![GitHub](https://img.shields.io/badge/GitHub-amishasinha18-181717?logo=github&logoColor=white)](https://github.com/amishasinha18)
+
+<br>
+
+**Made with ❤️ for better, more accessible healthcare conversations.**
+
+If this project helped you, consider giving it a ⭐ on GitHub!
+
+[⬆ Back to top](#adaptive-healthcare-chatbot)
+
+</div>
