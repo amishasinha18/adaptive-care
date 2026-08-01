@@ -13,6 +13,10 @@
 ![Tests](https://img.shields.io/badge/tests-44%20passing-2ea44f)
 ![License](https://img.shields.io/badge/License-MIT-purple)
 
+### [**🚀 Live Demo →**](https://adaptive-healthcare-chatbot.vercel.app/)
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-adaptive--healthcare--chatbot.vercel.app-2ea44f?logo=vercel&logoColor=white&style=for-the-badge)](https://adaptive-healthcare-chatbot.vercel.app/)
+
 </div>
 
 ---
